@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Graphing Calculator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+    <link rel="icon" href="static/favicon.png" type="image/x-icon" />
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Graphing Calculator</h1>
+        </header>
+
+        <main>
+            <canvas id="graphCanvas"></canvas>
+
+            <section class="controls">
+                <form id="addFuncForm">
+                    <input
+                        type="text"
+                        id="funcInput"
+                        placeholder="Enter function of x (e.g. sin(x))"
+                        required
+                        autocomplete="off"
+                    />
+                    <input type="color" id="colorInput" value="#0db4f3" title="Choose graph color" />
+                    <button type="submit">Add Function</button>
+                </form>
+
+                <div id="functionsList" class="functions-list"></div>
+
+                <div class="toggles">
+                    <label><input type="checkbox" id="gridToggle" checked /> Show Grid</label>
+                    <label><input type="checkbox" id="axesToggle" checked /> Show Axes</label>
+                </div>
+
+                <div class="actions">
+                    <button id="resetView">Reset View</button>
+                    <button id="exportPNG">Export PNG</button>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <small>© 2025 Arian Bartholovich</small>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
